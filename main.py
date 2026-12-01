@@ -56,7 +56,7 @@ def mk(b,w,k,s,mv,ca):
  return(nu,nv,nk)if s==0 else(nv,nu,nk)
 T={};N=[0];KL=[0]*128;HY=[0]*2048
 class X(Exception):pass
-CAP=20000
+CAP=22000
 def OK(z,tm,tc,k,y,s):
  mv,ca=z
  if mv==tm and ca==tc:return 1<<28
@@ -120,7 +120,7 @@ def ch(p,lg):
   ms.append((f|(t<<5)|(cr<<10),ca,x))
  ms.sort(key=lambda z:(-z[1].bit_count(),z[0]))
  bm=ms[0][0];bc=ms[0][1];bs=ms[0][2];N[0]=0
- for d in range(1,11):
+ for d in range(1,12):
   try:
    r=-1000000;w0=ms[0];a=-1000000;e=1000000
    ms.sort(key=lambda z:z[:2]!=(bm,bc))
