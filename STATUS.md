@@ -1,33 +1,31 @@
 # STATUS — tiny-checkers-4kb
 
 ## Engine
-- `main.py` 3.126 byte (batas 4.096), Python stdlib saja, tanpa baca file lain.
-- Alpha-beta + iterative deepening (depth maks 10) + transposition table +
-  killer + history move ordering + capture quiescence.
-- Budget node tetap 20.000/langkah — deterministik, tidak pakai jam.
-- Evaluasi: man 100 + 4 per rank maju; king 260 + bonus tengah.
-- Papan mailbox 10x12; generator langkah diverifikasi lawan implementasi
-  independen di 2.574 posisi trial (0 mismatch).
+- `main.py` 4.083 byte (batas 4.096), stdlib saja, tanpa baca file lain.
+- Bitboard 32-square; tabel step/jump precomputed; ~60rb node/dtk.
+- Alpha-beta + iterative deepening (depth 10) + TT + killer + history +
+  capture quiescence; CAP 20.000 node/langkah; deterministik.
+- Eval: nilai house (man 100, king 130) + PST + trade term.
+- Draw 40 ply tanpa capture dimodelkan; cap 400 ply tidak.
 
-## Hasil practice (trial-0, env + scorer resmi, lokal)
-- v1 (CAP 12000, tanpa TT-ordering): Elo 920 (4 menang, 17 draw, 3 kalah)
-- v2 (mailbox + TT-ordering): Elo 945 (5 menang, 14 draw, 5 kalah)
-- v3 (killer + CAP 20000): Elo 1009 (8 menang, 12 draw, 4 kalah)
-- final (`main.py` ini, killer+history): Elo 998 (3 menang, 14 draw, 7 kalah)
-- Tiap trial 24 game; house seed acak tiap run, jadi angka antar-run
-  bervariasi. Rata-rata final ~1.000 Elo.
-- Jam pikir total trial final: 250,1 dtk dari 360 dtk; maks 0,83 dtk/langkah.
+## Hasil grade-local (trial-0)
+- v1 mailbox: Elo 1019 (6W/10D/8L), 272,9 dtk
+- v2 bitboard (CAP 20000, depth 10): Elo 1198 (6W/11D/7L), 280,2 dtk
+- v3 (CAP 22000, depth 11): Elo 1169 (7W/9D/8L), 331,0 dtk
+- v4 (CAP 20000, depth 11): Elo 1207 (4W/13D/7L), 322,8 dtk
+- Final = v2: v3/v4 dibatalkan (depth 11 tanpa gain Elo, +43 dtk;
+  timeout = skor 0). v2: depth-6 4-0, depth-8 2-6-11, nodes-32k 0-1.
+- Status "nondeterministic" adalah artefak practice (house seed acak tiap
+  run); entry deterministik (identik lintas hash-seed dan legal_moves
+  diacak; replay tanpa cassette_miss).
 
-## Catatan jujur
-- Baseline house checkers-lite (depth 7, king 300) diperkirakan ~1.200-1.350
-  Elo (setara house level 5-6). Engine ini BELUM mengalahkannya.
-- Penghalang: kecepatan. Posisi tajam butuh depth 8-9 (30-150rb node),
-  sementara budget jam membatasi ~20rb node/langkah. Langkah berikut:
-  rewrite bitboard agar node/detik naik 2-3x, lalu naikkan CAP.
+## Self-play
+- Bitboard vs v1: 5-0-1 / 1-0-5; A/B 4-5-3 — setara.
+- Gen/eval/make: 0 mismatch di 9.991 posisi.
 
 ## Cara menjalankan
 `MAKEFUN_ENV_URL=http://127.0.0.1:8080 python3 main.py`
 
 ## Commit
-- Engine: `debbc80e4d39b4950d313eef4aee13ccb9c9ee96`
+- Engine: `c8873260e8a92dc0672ac2c8f8e1b3c5ac3f40cf`
 - Repo: https://github.com/Rahmanhaq/tiny-checkers-4kb
