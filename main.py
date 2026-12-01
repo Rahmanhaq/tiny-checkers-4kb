@@ -120,7 +120,7 @@ def ch(p,lg):
   ms.append((f|(t<<5)|(cr<<10),ca,x))
  ms.sort(key=lambda z:(-z[1].bit_count(),z[0]))
  bm=ms[0][0];bc=ms[0][1];bs=ms[0][2];N[0]=0
- for d in range(1,12):
+ for d in range(1,11):
   try:
    r=-1000000;w0=ms[0];a=-1000000;e=1000000
    ms.sort(key=lambda z:z[:2]!=(bm,bc))
