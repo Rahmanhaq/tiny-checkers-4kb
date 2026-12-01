@@ -56,7 +56,7 @@ def mk(b,w,k,s,mv,ca):
  return(nu,nv,nk)if s==0 else(nv,nu,nk)
 T={};N=[0];KL=[0]*128;HY=[0]*2048
 class X(Exception):pass
-CAP=22000
+CAP=20000
 def OK(z,tm,tc,k,y,s):
  mv,ca=z
  if mv==tm and ca==tc:return 1<<28
